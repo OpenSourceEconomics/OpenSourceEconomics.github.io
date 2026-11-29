@@ -88,10 +88,10 @@
         "version": "3"
     },
     "bench_collective_household.CollectiveHouseholdSimulate.track_compilation_time": {
-        "code": "class CollectiveHouseholdSimulate:\n    def track_compilation_time(\n        self, cache: _CohortMeasurements, n_subjects: int\n    ) -> float:\n        return cache[n_subjects][\"compilation_time\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_subjects: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_subjects, bench_class in _SIMULATE_COHORTS.items()\n        }",
+        "code": "class CollectiveHouseholdSimulate:\n    def track_compilation_time(\n        self, cache: _CohortMeasurements, n_agents: int\n    ) -> float:\n        return cache[n_agents][\"compilation_time\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_agents: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_agents, bench_class in _SIMULATE_COHORTS.items()\n        }",
         "name": "bench_collective_household.CollectiveHouseholdSimulate.track_compilation_time",
         "param_names": [
-            "n_subjects"
+            "n_agents"
         ],
         "params": [
             [
@@ -106,10 +106,10 @@
         "version": "3"
     },
     "bench_collective_household.CollectiveHouseholdSimulate.track_execution_time": {
-        "code": "class CollectiveHouseholdSimulate:\n    def track_execution_time(\n        self, cache: _CohortMeasurements, n_subjects: int\n    ) -> float:\n        return statistics.median(cache[n_subjects][\"warm_samples\"])\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_subjects: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_subjects, bench_class in _SIMULATE_COHORTS.items()\n        }",
+        "code": "class CollectiveHouseholdSimulate:\n    def track_execution_time(self, cache: _CohortMeasurements, n_agents: int) -> float:\n        return statistics.median(cache[n_agents][\"warm_samples\"])\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_agents: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_agents, bench_class in _SIMULATE_COHORTS.items()\n        }",
         "name": "bench_collective_household.CollectiveHouseholdSimulate.track_execution_time",
         "param_names": [
-            "n_subjects"
+            "n_agents"
         ],
         "params": [
             [
@@ -124,10 +124,10 @@
         "version": "3"
     },
     "bench_collective_household.CollectiveHouseholdSimulate.track_peak_cpu_mem": {
-        "code": "class CollectiveHouseholdSimulate:\n    def track_peak_cpu_mem(self, cache: _CohortMeasurements, n_subjects: int) -> float:\n        return cache[n_subjects][\"peak_cpu_mem\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_subjects: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_subjects, bench_class in _SIMULATE_COHORTS.items()\n        }",
+        "code": "class CollectiveHouseholdSimulate:\n    def track_peak_cpu_mem(self, cache: _CohortMeasurements, n_agents: int) -> float:\n        return cache[n_agents][\"peak_cpu_mem\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_agents: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_agents, bench_class in _SIMULATE_COHORTS.items()\n        }",
         "name": "bench_collective_household.CollectiveHouseholdSimulate.track_peak_cpu_mem",
         "param_names": [
-            "n_subjects"
+            "n_agents"
         ],
         "params": [
             [
@@ -142,7 +142,7 @@
         "version": "3"
     },
     "bench_collective_household.CollectiveHouseholdSimulateGpuPeakMem.track_gpu_peak_mem": {
-        "code": "class CollectiveHouseholdSimulateGpuPeakMem:\n    def track_gpu_peak_mem(self, cache: _CohortMeasurements) -> float:\n        return cache[max(cache)][\"peak_gpu_mem_automatic_solve_simulate\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_subjects: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_subjects, bench_class in _SIMULATE_COHORTS.items()\n        }",
+        "code": "class CollectiveHouseholdSimulateGpuPeakMem:\n    def track_gpu_peak_mem(self, cache: _CohortMeasurements) -> float:\n        return cache[max(cache)][\"peak_gpu_mem_automatic_solve_simulate\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_agents: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_agents, bench_class in _SIMULATE_COHORTS.items()\n        }",
         "name": "bench_collective_household.CollectiveHouseholdSimulateGpuPeakMem.track_gpu_peak_mem",
         "param_names": [],
         "params": [],
