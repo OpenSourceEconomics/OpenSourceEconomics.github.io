@@ -27,7 +27,7 @@
         "machine": "gpu-01",
         "num_cpu": "32",
         "os": "Linux 6.8.0-106-generic",
-        "python": "/home/hmga/actions-runner-main/_work/pylcm/pylcm/.pixi/envs/benchmarks-cuda12/bin/python",
+        "python": "/home/hmga/actions-runner/_work/pylcm/pylcm/.pixi/envs/benchmarks-cuda12/bin/python",
         "ram": "135GB"
     },
     "python": "/home/hmga/actions-runner-main/_work/pylcm/pylcm/.pixi/envs/benchmarks-cuda12/bin/python",
