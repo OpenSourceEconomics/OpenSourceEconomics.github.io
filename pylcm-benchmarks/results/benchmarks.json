@@ -4,99 +4,66 @@
         "name": "bench_aca_baseline.AcaBaseline.track_compilation_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:192",
+        "setup_cache_key": "bench_aca_baseline:180",
         "timeout": 14400,
         "type": "track",
         "unit": "seconds",
-        "version": "3"
+        "version": "4"
     },
     "bench_aca_baseline.AcaBaseline.track_execution_time": {
         "code": "class AcaBaseline:\n    def track_execution_time(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"execution_time\"]\n\n    def setup(self, cache: dict[str, float]) -> None:\n        self._measurements = cache\n\n    def setup_cache(self) -> dict[str, float]:\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaseline\",\n        )",
         "name": "bench_aca_baseline.AcaBaseline.track_execution_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:192",
+        "setup_cache_key": "bench_aca_baseline:180",
         "timeout": 14400,
         "type": "track",
         "unit": "seconds",
-        "version": "3"
+        "version": "4"
     },
     "bench_aca_baseline.AcaBaseline.track_peak_cpu_mem": {
         "code": "class AcaBaseline:\n    def track_peak_cpu_mem(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"peak_cpu_mem\"]\n\n    def setup(self, cache: dict[str, float]) -> None:\n        self._measurements = cache\n\n    def setup_cache(self) -> dict[str, float]:\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaseline\",\n        )",
         "name": "bench_aca_baseline.AcaBaseline.track_peak_cpu_mem",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:192",
+        "setup_cache_key": "bench_aca_baseline:180",
         "timeout": 14400,
         "type": "track",
         "unit": "bytes",
-        "version": "3"
+        "version": "4"
     },
     "bench_aca_baseline.AcaBaselineDebugLog.track_compilation_time": {
         "code": "class AcaBaseline:\n    def track_compilation_time(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"compilation_time\"]\n\n    def setup(self, cache: dict[str, float]) -> None:\n        self._measurements = cache\n\nclass AcaBaselineDebugLog:\n    def setup_cache(self) -> dict[str, float]:\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineDebugLog\",\n        )",
         "name": "bench_aca_baseline.AcaBaselineDebugLog.track_compilation_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:244",
+        "setup_cache_key": "bench_aca_baseline:232",
         "timeout": 14400,
         "type": "track",
         "unit": "seconds",
-        "version": "3"
+        "version": "4"
     },
     "bench_aca_baseline.AcaBaselineDebugLog.track_execution_time": {
         "code": "class AcaBaseline:\n    def track_execution_time(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"execution_time\"]\n\n    def setup(self, cache: dict[str, float]) -> None:\n        self._measurements = cache\n\nclass AcaBaselineDebugLog:\n    def setup_cache(self) -> dict[str, float]:\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineDebugLog\",\n        )",
         "name": "bench_aca_baseline.AcaBaselineDebugLog.track_execution_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:244",
+        "setup_cache_key": "bench_aca_baseline:232",
         "timeout": 14400,
         "type": "track",
         "unit": "seconds",
-        "version": "3"
+        "version": "4"
     },
     "bench_aca_baseline.AcaBaselineDebugLog.track_peak_cpu_mem": {
         "code": "class AcaBaseline:\n    def track_peak_cpu_mem(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"peak_cpu_mem\"]\n\n    def setup(self, cache: dict[str, float]) -> None:\n        self._measurements = cache\n\nclass AcaBaselineDebugLog:\n    def setup_cache(self) -> dict[str, float]:\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineDebugLog\",\n        )",
         "name": "bench_aca_baseline.AcaBaselineDebugLog.track_peak_cpu_mem",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_aca_baseline:244",
+        "setup_cache_key": "bench_aca_baseline:232",
         "timeout": 14400,
         "type": "track",
         "unit": "bytes",
-        "version": "3"
-    },
-    "bench_aca_baseline.AcaBaselineSolveFactored.track_compilation_time": {
-        "code": "class AcaBaseline:\n    def track_compilation_time(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"compilation_time\"]\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass AcaBaselineSolveFactored:\n    def setup_cache(self) -> dict[str, float] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineSolveFactored\",\n        )",
-        "name": "bench_aca_baseline.AcaBaselineSolveFactored.track_compilation_time",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_aca_baseline:266",
-        "timeout": 14400,
-        "type": "track",
-        "unit": "seconds",
-        "version": "1"
-    },
-    "bench_aca_baseline.AcaBaselineSolveFactored.track_execution_time": {
-        "code": "class AcaBaseline:\n    def track_execution_time(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"execution_time\"]\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass AcaBaselineSolveFactored:\n    def setup_cache(self) -> dict[str, float] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineSolveFactored\",\n        )",
-        "name": "bench_aca_baseline.AcaBaselineSolveFactored.track_execution_time",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_aca_baseline:266",
-        "timeout": 14400,
-        "type": "track",
-        "unit": "seconds",
-        "version": "1"
-    },
-    "bench_aca_baseline.AcaBaselineSolveFactored.track_peak_cpu_mem": {
-        "code": "class AcaBaseline:\n    def track_peak_cpu_mem(self, cache: dict[str, float] | None = None) -> float:\n        return self._measurements[\"peak_cpu_mem\"]\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass AcaBaselineSolveFactored:\n    def setup_cache(self) -> dict[str, float] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined(\n            bench_module=\"benchmarks.asv.bench_aca_baseline\",\n            bench_class=\"AcaBaselineSolveFactored\",\n        )",
-        "name": "bench_aca_baseline.AcaBaselineSolveFactored.track_peak_cpu_mem",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_aca_baseline:266",
-        "timeout": 14400,
-        "type": "track",
-        "unit": "bytes",
-        "version": "1"
+        "version": "4"
     },
     "bench_collective_household.CollectiveHouseholdSimulate.track_compilation_time": {
         "code": "class CollectiveHouseholdSimulate:\n    def track_compilation_time(\n        self, cache: _CohortMeasurements, n_agents: int\n    ) -> float:\n        return cache[n_agents][\"compilation_time\"]\n\nclass _SimulateMeasurements:\n    def setup_cache(self) -> _CohortMeasurements:\n        return {\n            n_agents: _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n                bench_module=\"benchmarks.asv.bench_collective_household\",\n                bench_class=bench_class,\n                warm_samples=_WARM_SAMPLES,\n            )\n            for n_agents, bench_class in _SIMULATE_COHORTS.items()\n        }",
@@ -264,99 +231,66 @@
         "name": "bench_mahler_yum.MahlerYumBudgetedGpu.track_compilation_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:154",
+        "setup_cache_key": "bench_mahler_yum:155",
         "timeout": 1200,
         "type": "track",
         "unit": "seconds",
-        "version": "6-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "bench_mahler_yum.MahlerYumBudgetedGpu.track_execution_time": {
         "code": "class MahlerYumBudgetedGpu:\n    def track_execution_time(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return statistics.median(measurements[\"warm_samples\"])\n\n    def setup(self, cache: dict[str, float | list[float]]) -> None:\n        self._measurements = cache\n\n    def setup_cache(self) -> dict[str, float | list[float]]:\n        return _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpu\",\n            warm_samples=_WARM_SAMPLES,\n        )",
         "name": "bench_mahler_yum.MahlerYumBudgetedGpu.track_execution_time",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:154",
+        "setup_cache_key": "bench_mahler_yum:155",
         "timeout": 1200,
         "type": "track",
         "unit": "seconds",
-        "version": "6-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_cpu_mem": {
         "code": "class MahlerYumBudgetedGpu:\n    def track_peak_cpu_mem(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return measurements[\"peak_cpu_mem\"]\n\n    def setup(self, cache: dict[str, float | list[float]]) -> None:\n        self._measurements = cache\n\n    def setup_cache(self) -> dict[str, float | list[float]]:\n        return _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpu\",\n            warm_samples=_WARM_SAMPLES,\n        )",
         "name": "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_cpu_mem",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:154",
+        "setup_cache_key": "bench_mahler_yum:155",
         "timeout": 1200,
         "type": "track",
         "unit": "bytes",
-        "version": "6-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_gpu_mem_automatic_solve_simulate": {
         "code": "class MahlerYumBudgetedGpu:\n    def track_peak_gpu_mem_automatic_solve_simulate(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return measurements[\"peak_gpu_mem_automatic_solve_simulate\"]\n\n    def setup(self, cache: dict[str, float | list[float]]) -> None:\n        self._measurements = cache\n\n    def setup_cache(self) -> dict[str, float | list[float]]:\n        return _gpu_mem.measure_combined_with_warm_samples_and_gpu_peak(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpu\",\n            warm_samples=_WARM_SAMPLES,\n        )",
         "name": "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_gpu_mem_automatic_solve_simulate",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:154",
+        "setup_cache_key": "bench_mahler_yum:155",
         "timeout": 1200,
         "type": "track",
         "unit": "bytes",
-        "version": "6-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_load_supplied_solution_simulate": {
         "code": "def _track_peak_gpu_mem_load_supplied_solution_simulate(\n    self, cache: dict[str, int] | None = None\n) -> int:\n    measurements = self._measurements if cache is None else cache\n    return measurements[LOAD_SUPPLIED_SOLUTION_SIMULATE]\n\nclass GpuPeakMemProfile:\n    def setup(self, cache: dict[str, int]) -> None:\n        self._measurements = cache\n\nclass MahlerYumBudgetedGpuPeakMem:\n    def setup_cache(self) -> dict[str, int]:\n        return self._measure_profile()",
         "name": "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_load_supplied_solution_simulate",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:286",
+        "setup_cache_key": "bench_mahler_yum:228",
         "timeout": 3600,
         "type": "track",
         "unit": "bytes",
-        "version": "6-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_solve_save_all_persistable": {
         "code": "def _track_peak_gpu_mem_solve_save_all_persistable(\n    self, cache: dict[str, int] | None = None\n) -> int:\n    measurements = self._measurements if cache is None else cache\n    return measurements[SOLVE_SAVE_ALL_PERSISTABLE]\n\nclass GpuPeakMemProfile:\n    def setup(self, cache: dict[str, int]) -> None:\n        self._measurements = cache\n\nclass MahlerYumBudgetedGpuPeakMem:\n    def setup_cache(self) -> dict[str, int]:\n        return self._measure_profile()",
         "name": "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_solve_save_all_persistable",
         "param_names": [],
         "params": [],
-        "setup_cache_key": "bench_mahler_yum:286",
+        "setup_cache_key": "bench_mahler_yum:228",
         "timeout": 3600,
         "type": "track",
         "unit": "bytes",
-        "version": "6-capacity-half-planned-v2-fp64"
-    },
-    "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_compilation_time": {
-        "code": "class MahlerYumBudgetedGpuSolveFactored:\n    def track_compilation_time(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return measurements[\"compilation_time\"]\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass MahlerYumBudgetedGpuSolveFactored:\n    def setup_cache(self) -> dict[str, float | list[float]] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined_with_warm_samples(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpuSolveFactored\",\n            warm_samples=_WARM_SAMPLES,\n        )",
-        "name": "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_compilation_time",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_mahler_yum:225",
-        "timeout": 1200,
-        "type": "track",
-        "unit": "seconds",
-        "version": "1-capacity-half-planned-v2-fp64"
-    },
-    "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_execution_time": {
-        "code": "class MahlerYumBudgetedGpuSolveFactored:\n    def track_execution_time(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return statistics.median(measurements[\"warm_samples\"])\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass MahlerYumBudgetedGpuSolveFactored:\n    def setup_cache(self) -> dict[str, float | list[float]] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined_with_warm_samples(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpuSolveFactored\",\n            warm_samples=_WARM_SAMPLES,\n        )",
-        "name": "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_execution_time",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_mahler_yum:225",
-        "timeout": 1200,
-        "type": "track",
-        "unit": "seconds",
-        "version": "1-capacity-half-planned-v2-fp64"
-    },
-    "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_peak_cpu_mem": {
-        "code": "class MahlerYumBudgetedGpuSolveFactored:\n    def track_peak_cpu_mem(\n        self, cache: dict[str, float | list[float]] | None = None\n    ) -> float:\n        measurements = self._measurements if cache is None else cache\n        return measurements[\"peak_cpu_mem\"]\n\nclass FactoredSolve:\n    def setup(self, cache: dict[str, float | list[float]] | None) -> None:\n        if cache is None:\n            msg = \"this revision has no FactoredGridSearch\"\n            raise NotImplementedError(msg)\n        self._measurements = cache\n\nclass MahlerYumBudgetedGpuSolveFactored:\n    def setup_cache(self) -> dict[str, float | list[float]] | None:\n        if not _gpu_mem.has_factored_grid_search():\n            return None\n        return _gpu_mem.measure_combined_with_warm_samples(\n            bench_module=\"benchmarks.asv.bench_mahler_yum\",\n            bench_class=\"MahlerYumBudgetedGpuSolveFactored\",\n            warm_samples=_WARM_SAMPLES,\n        )",
-        "name": "bench_mahler_yum.MahlerYumBudgetedGpuSolveFactored.track_peak_cpu_mem",
-        "param_names": [],
-        "params": [],
-        "setup_cache_key": "bench_mahler_yum:225",
-        "timeout": 1200,
-        "type": "track",
-        "unit": "bytes",
-        "version": "1-capacity-half-planned-v2-fp64"
+        "version": "7-capacity-half-planned-v2-fp64"
     },
     "version": 2
 }
