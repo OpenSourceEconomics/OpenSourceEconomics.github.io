@@ -1,0 +1,283 @@
+{
+    "commit_hash": "91ea44d59230881373ff923d579912013237cf98",
+    "date": 1798451655000,
+    "durations": {
+        "<build>": 5.5789947509765625e-05,
+        "<setup_cache bench_aca_baseline:180>": 1825.323981,
+        "<setup_cache bench_aca_baseline:232>": 2536.325046,
+        "<setup_cache bench_collective_household:130>": 47.735214,
+        "<setup_cache bench_collective_household:185>": 239.657072,
+        "<setup_cache bench_collective_household:88>": 66.236064,
+        "<setup_cache bench_iskhakov_et_al_2017:296>": 37.203295,
+        "<setup_cache bench_mahler_yum:155>": 121.520339,
+        "<setup_cache bench_mahler_yum:228>": 124.168643
+    },
+    "env_name": "existing-py_home_hmga_actions-runner-main__work_pylcm_pylcm_.pixi_envs_benchmarks-cuda12_bin_python",
+    "env_vars": {},
+    "params": {
+        "arch": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Silver 4110 CPU @ 2.10GHz",
+        "machine": "gpu-01",
+        "num_cpu": "32",
+        "os": "Linux 6.8.0-106-generic",
+        "python": "/home/hmga/actions-runner/_work/pylcm/pylcm/.pixi/envs/benchmarks-cuda12/bin/python",
+        "ram": "135GB"
+    },
+    "python": "/home/hmga/actions-runner-main/_work/pylcm/pylcm/.pixi/envs/benchmarks-cuda12/bin/python",
+    "requirements": {},
+    "result_columns": [
+        "result",
+        "params",
+        "version",
+        "started_at",
+        "duration",
+        "stats_ci_99_a",
+        "stats_ci_99_b",
+        "stats_q_25",
+        "stats_q_75",
+        "stats_number",
+        "stats_repeat",
+        "samples",
+        "profile"
+    ],
+    "results": {
+        "bench_aca_baseline.AcaBaseline.track_compilation_time": [
+            [
+                1598.9365233888384
+            ],
+            [],
+            null,
+            1798478619982,
+            0.32273
+        ],
+        "bench_aca_baseline.AcaBaseline.track_execution_time": [
+            [
+                107.45505526498891
+            ],
+            [],
+            null,
+            1798478620305,
+            0.3034
+        ],
+        "bench_aca_baseline.AcaBaseline.track_peak_cpu_mem": [
+            [
+                12657688576.0
+            ],
+            [],
+            null,
+            1798478620609,
+            0.30162
+        ],
+        "bench_aca_baseline.AcaBaselineDebugLog.track_compilation_time": [
+            [
+                2014.3221623040736
+            ],
+            [],
+            null,
+            1798481157236,
+            0.30393
+        ],
+        "bench_aca_baseline.AcaBaselineDebugLog.track_execution_time": [
+            [
+                405.82180030597374
+            ],
+            [],
+            null,
+            1798481157540,
+            0.30277
+        ],
+        "bench_aca_baseline.AcaBaselineDebugLog.track_peak_cpu_mem": [
+            [
+                14623719424.0
+            ],
+            [],
+            null,
+            1798481157843,
+            0.30518
+        ],
+        "bench_collective_household.CollectiveHouseholdSimulate.track_compilation_time": [
+            [
+                168.4301775288768
+            ],
+            [
+                [
+                    "100000"
+                ]
+            ],
+            null,
+            1798481397806,
+            0.32778
+        ],
+        "bench_collective_household.CollectiveHouseholdSimulate.track_execution_time": [
+            [
+                2.2414574830327183
+            ],
+            [
+                [
+                    "100000"
+                ]
+            ],
+            null,
+            1798481398135,
+            0.31196
+        ],
+        "bench_collective_household.CollectiveHouseholdSimulate.track_peak_cpu_mem": [
+            [
+                3825573888.0
+            ],
+            [
+                [
+                    "100000"
+                ]
+            ],
+            null,
+            1798481398447,
+            0.31227
+        ],
+        "bench_collective_household.CollectiveHouseholdSimulateGpuPeakMem.track_gpu_peak_mem": [
+            [
+                84173824.0
+            ],
+            [],
+            null,
+            1798481398760,
+            0.32326
+        ],
+        "bench_collective_household.CollectiveHouseholdSolve.track_compilation_time": [
+            [
+                45.45486060786061
+            ],
+            [],
+            null,
+            1798481465320,
+            0.30847
+        ],
+        "bench_collective_household.CollectiveHouseholdSolve.track_execution_time": [
+            [
+                0.856030304916203
+            ],
+            [],
+            null,
+            1798481465629,
+            0.31052
+        ],
+        "bench_collective_household.CollectiveHouseholdSolve.track_peak_cpu_mem": [
+            [
+                2605694976.0
+            ],
+            [],
+            null,
+            1798481465940,
+            0.31606
+        ],
+        "bench_collective_household.CollectiveHouseholdSolveFactored.track_compilation_time": [
+            [
+                17.5236738929525
+            ],
+            [],
+            null,
+            1798481513992,
+            0.32059
+        ],
+        "bench_collective_household.CollectiveHouseholdSolveFactored.track_execution_time": [
+            [
+                0.3663229909725487
+            ],
+            [],
+            null,
+            1798481514312,
+            0.30842
+        ],
+        "bench_collective_household.CollectiveHouseholdSolveFactored.track_peak_cpu_mem": [
+            [
+                1788928000.0
+            ],
+            [],
+            null,
+            1798481514621,
+            0.30793
+        ],
+        "bench_iskhakov_et_al_2017.IskhakovEtAl2017DCEGMSolve.track_compilation_time": [
+            [
+                6.060424231924117
+            ],
+            [],
+            null,
+            1798481552133,
+            12.144
+        ],
+        "bench_iskhakov_et_al_2017.IskhakovEtAl2017DCEGMSolve.track_execution_time": [
+            [
+                0.7863653108943254
+            ],
+            [],
+            null,
+            1798481564277,
+            12.147
+        ],
+        "bench_iskhakov_et_al_2017.IskhakovEtAl2017DCEGMSolve.track_peak_cpu_mem": [
+            [
+                1955672064.0
+            ],
+            [],
+            null,
+            1798481576424,
+            12.168
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpu.track_compilation_time": [
+            [
+                73.29503327095881
+            ],
+            [],
+            null,
+            1798481710113,
+            1.0628
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpu.track_execution_time": [
+            [
+                8.60719355987385
+            ],
+            [],
+            null,
+            1798481711176,
+            1.0465
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_cpu_mem": [
+            [
+                3585634304.0
+            ],
+            [],
+            null,
+            1798481712223,
+            1.043
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpu.track_peak_gpu_mem_automatic_solve_simulate": [
+            [
+                1461378304.0
+            ],
+            [],
+            null,
+            1798481713266,
+            1.0643
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_load_supplied_solution_simulate": [
+            [
+                1194971136
+            ],
+            [],
+            null,
+            1798481838500,
+            0.31066
+        ],
+        "bench_mahler_yum.MahlerYumBudgetedGpuPeakMem.track_peak_gpu_mem_solve_save_all_persistable": [
+            [
+                793961216
+            ],
+            [],
+            null,
+            1798481838811,
+            0.31637
+        ]
+    },
+    "version": 2
+}
